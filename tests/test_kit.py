@@ -1,0 +1,75 @@
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+from ferramentas.checar_skill import LIMITE_PALAVRAS, checar
+from ferramentas.montar_regras import montar
+from ferramentas.pesar_rotinas import pesar
+
+RAIZ = Path(__file__).resolve().parents[1]
+
+
+def rodar(script, arquivo):
+    return subprocess.run(
+        [sys.executable, "ferramentas/" + script, arquivo],
+        cwd=RAIZ, capture_output=True, text=True, check=False,
+    )
+
+
+class TestSkill(unittest.TestCase):
+    def test_modelo_e_tres_exemplos(self):
+        arquivos = sorted((RAIZ / "skills").glob("*/SKILL.md"))
+        self.assertEqual(len(arquivos), 3)
+        for pasta in [RAIZ / "skills/MODELO-SKILL.md", *arquivos]:
+            with self.subTest(pasta=pasta):
+                self.assertTrue(all(ok for _, ok in checar(pasta.read_text(encoding="utf-8"))))
+
+    def test_duplicata_secao_vazia_e_teto(self):
+        base = "---\nname: uma\nname: outra\ndescription: Exemplo\n---\n## Entrada\n\n"
+        texto = base + "## Passos\n" + "palavra " * LIMITE_PALAVRAS
+        falhas = [item for item, ok in checar(texto) if not ok]
+        self.assertIn("name único em kebab-case", falhas)
+        self.assertIn("seção Entrada preenchida", falhas)
+        self.assertTrue(any(item.startswith("tamanho") for item in falhas))
+
+    def test_arquivo_ausente(self):
+        retorno = rodar("checar_skill.py", "ausente.md")
+        self.assertEqual(retorno.returncode, 1)
+        self.assertIn("ERRO", retorno.stdout)
+
+
+class TestRegras(unittest.TestCase):
+    def test_exemplo_cli(self):
+        retorno = rodar("montar_regras.py", "exemplos/minhas-regras.json")
+        self.assertEqual(retorno.returncode, 0)
+        for parte in ("rascunho", "18:00 às 09:00", "fim de semana", "Nunca pague"):
+            self.assertIn(parte, retorno.stdout)
+
+    def test_rejeita_horario_e_multilinha(self):
+        dados = {"horario_local": "São Paulo", "silencio_de": "18:00", "silencio_ate": "08:59"}
+        with self.assertRaisesRegex(ValueError, "09:00"):
+            montar(dados)
+        dados.update(silencio_ate="09:00", pode_sozinho=["ação\nlinha"])
+        with self.assertRaisesRegex(ValueError, "uma linha"):
+            montar(dados)
+
+
+class TestRotinas(unittest.TestCase):
+    def test_cli_aponta_excesso_e_exclui_pausadas(self):
+        retorno = rodar("pesar_rotinas.py", "exemplos/minhas-rotinas.json")
+        self.assertEqual(retorno.returncode, 0)
+        self.assertIn("semana: 7", retorno.stdout)
+        self.assertIn("Peso médio: 1", retorno.stdout)
+        self.assertIn("AVISO: 1 acima", retorno.stdout)
+
+    def test_teto_zero_sem_rotinas(self):
+        contagem, teto = pesar({"teto_execucoes_semana": 0, "rotinas": []})
+        self.assertEqual(sum(contagem.values()), teto)
+
+    def test_rejeita_booleano_como_contagem_e_nome_repetido(self):
+        with self.assertRaises(ValueError):
+            pesar({"teto_execucoes_semana": True, "rotinas": []})
+        rotina = {"nome": "Agenda", "vezes_por_semana": 1, "peso": "médio"}
+        with self.assertRaisesRegex(ValueError, "distinto"):
+            pesar({"teto_execucoes_semana": 5, "rotinas": [rotina, rotina]})
