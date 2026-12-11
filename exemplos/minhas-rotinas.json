@@ -1,0 +1,9 @@
+{
+  "teto_execucoes_semana": 6,
+  "rotinas": [
+    {"nome": "Lembrete de terça", "vezes_por_semana": 1, "peso": "baixo"},
+    {"nome": "Promessas de sexta", "vezes_por_semana": 1, "peso": "médio"},
+    {"nome": "Conferência em dias úteis", "vezes_por_semana": 5, "peso": "alto"},
+    {"nome": "Rascunho de quarta", "vezes_por_semana": 1, "peso": "médio", "ativa": false}
+  ]
+}
