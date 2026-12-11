@@ -1,5 +1,5 @@
 {
-  "horario_local": "America/Sao_Paulo",
+  "horario_local": "[tu zona horaria]",
   "silencio_de": "18:00",
   "silencio_ate": "09:00",
   "pode_sozinho": [

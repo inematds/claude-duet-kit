@@ -29,9 +29,9 @@ Para leer y pegar las plantillas, basta con abrir la guía o los archivos de est
 ```sh
 git clone https://github.com/inematds/claude-duet-kit.git
 cd claude-duet-kit
-python3 ferramentas/montar_regras.py es/exemplos/minhas-regras.json
+python3 ferramentas/montar_regras.py es/exemplos/minhas-regras.json --lang es
 python3 ferramentas/checar_skill.py es/skills/promessas-da-semana/SKILL.md --lang es
-python3 ferramentas/pesar_rotinas.py es/exemplos/minhas-rotinas.json
+python3 ferramentas/pesar_rotinas.py es/exemplos/minhas-rotinas.json --lang es
 python3 -m unittest -v
 ```
 
@@ -39,15 +39,15 @@ Las pruebas revisan los tres ejemplos de skill y la plantilla, los duplicados y 
 
 El verificador de skills usa el formato de este kit y un límite editorial de 800 palabras. El generador imprime texto para que lo revises. El contador de rutinas compara lo planificado en tu agenda con tu límite personal y te avisa si lo superas.
 
-Para editar tus preferencias, copia los dos ejemplos en JSON a la raíz con los mismos nombres y usa las herramientas sin argumentos. Git ignora los archivos de preferencias personales de la raíz. Mantén los datos sensibles fuera de esos archivos y de las solicitudes.
+Para editar tus preferencias, copia los dos ejemplos en JSON a la raíz con los mismos nombres y sustituye `[tu zona horaria]` en `minhas-regras.json`. Conserva `--lang es` y omite las rutas de los archivos para usar tus copias. Git ignora los archivos de preferencias personales de la raíz. Mantén los datos sensibles fuera de esos archivos y de las solicitudes.
 
 ## El proceso de principio a fin
 
 1. 🧠 Lee la guía, copia la solicitud de arriba y revisa el resumen.
 2. 🧠 Marca en el mapa qué fuente necesitas conectar y aplica las reglas de riesgo.
-3. ⚙️ El programa local genera tus reglas a partir del ejemplo. `python3 ferramentas/montar_regras.py es/exemplos/minhas-regras.json`
+3. ⚙️ El programa local genera tus reglas a partir del ejemplo. `python3 ferramentas/montar_regras.py es/exemplos/minhas-regras.json --lang es`
 4. ⚙️ Elige una skill y el programa local verificará su formato. `python3 ferramentas/checar_skill.py es/skills/promessas-da-semana/SKILL.md --lang es`
-5. ⚙️ El programa local cuenta tus rutinas activas. Compara lo que planeaste con el uso que muestra Duet. `python3 ferramentas/pesar_rotinas.py es/exemplos/minhas-rotinas.json`
+5. ⚙️ El programa local cuenta tus rutinas activas. Compara lo que planeaste con el uso que muestra Duet. `python3 ferramentas/pesar_rotinas.py es/exemplos/minhas-rotinas.json --lang es`
 6. ⚙️ El programa local ejecuta el conjunto de pruebas. `python3 -m unittest -v`
 
 - [Prompts para la entrevista y el mapa](es/prompts/)
@@ -56,7 +56,7 @@ Para editar tus preferencias, copia los dos ejemplos en JSON a la raíz con los 
 - [Catálogo de rutinas](es/rotinas/catalogo.md)
 - [Listas de verificación para la seguridad, el uso y la primera semana](es/checklists/)
 
-Las etiquetas aula1 a aula7 conservan la secuencia del curso. Las plantillas de arriba están en español. Las herramientas de línea de comandos muestran sus mensajes en portugués.
+Las etiquetas aula1 a aula7 conservan la secuencia del curso. Las herramientas de línea de comandos usan el portugués de forma predeterminada. Usa `--lang es` para español o `--lang en` para inglés.
 
 [Playbook de implementación en portugués](PLAYBOOK.md)
 

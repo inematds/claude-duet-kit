@@ -41,6 +41,14 @@ class TestSkill(unittest.TestCase):
         self.assertEqual(retorno.returncode, 1)
         self.assertIn("ERRO", retorno.stdout)
 
+    def test_saida_da_skill_localizada(self):
+        for idioma, trecho in (("en", "Input section is filled in"), ("es", "sección Pasos completa")):
+            with self.subTest(idioma=idioma):
+                arquivo = f"{idioma}/skills/promessas-da-semana/SKILL.md"
+                retorno = rodar("checar_skill.py", arquivo, "--lang", idioma)
+                self.assertEqual(retorno.returncode, 0, retorno.stderr)
+                self.assertIn(trecho, retorno.stdout)
+
 
 class TestRegras(unittest.TestCase):
     def test_exemplo_cli(self):
@@ -48,6 +56,20 @@ class TestRegras(unittest.TestCase):
         self.assertEqual(retorno.returncode, 0)
         for parte in ("rascunho", "18:00 às 09:00", "fim de semana", "Nunca pague"):
             self.assertIn(parte, retorno.stdout)
+
+    def test_exemplos_localizados_com_fuso_a_preencher(self):
+        exemplos = {
+            "en": ("Start with a draft", "[your time zone]", "Organize authorized references"),
+            "es": ("Empieza con un borrador", "[tu zona horaria]", "Organizar las referencias autorizadas"),
+        }
+        for idioma, trechos in exemplos.items():
+            with self.subTest(idioma=idioma):
+                arquivo = f"{idioma}/exemplos/minhas-regras.json"
+                retorno = rodar("montar_regras.py", arquivo, "--lang", idioma)
+                self.assertEqual(retorno.returncode, 0, retorno.stderr)
+                for trecho in trechos:
+                    self.assertIn(trecho, retorno.stdout)
+                self.assertNotIn("America/Sao_Paulo", retorno.stdout)
 
     def test_rejeita_horario_e_multilinha(self):
         dados = {"horario_local": "São Paulo", "silencio_de": "18:00", "silencio_ate": "08:59"}
@@ -66,6 +88,19 @@ class TestRotinas(unittest.TestCase):
         self.assertIn("Execuções de peso médio: 1", retorno.stdout)
         self.assertIn("Execuções de peso alto: 5", retorno.stdout)
         self.assertIn("AVISO: 1 acima", retorno.stdout)
+
+    def test_contagem_e_aviso_localizados(self):
+        exemplos = {
+            "en": ("Planned runs per week: 7", "High-weight runs: 5", "WARNING: 1 above"),
+            "es": ("Ejecuciones planificadas por semana: 7", "Ejecuciones de peso alto: 5", "AVISO: 1 por encima"),
+        }
+        for idioma, trechos in exemplos.items():
+            with self.subTest(idioma=idioma):
+                arquivo = f"{idioma}/exemplos/minhas-rotinas.json"
+                retorno = rodar("pesar_rotinas.py", arquivo, "--lang", idioma)
+                self.assertEqual(retorno.returncode, 0, retorno.stderr)
+                for trecho in trechos:
+                    self.assertIn(trecho, retorno.stdout)
 
     def test_teto_zero_sem_rotinas(self):
         contagem, teto = pesar({"teto_execucoes_semana": 0, "rotinas": []})
