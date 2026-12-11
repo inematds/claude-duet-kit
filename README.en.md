@@ -29,9 +29,9 @@ To read and paste the templates, open the guide or the files in this repository.
 ```sh
 git clone https://github.com/inematds/claude-duet-kit.git
 cd claude-duet-kit
-python3 ferramentas/montar_regras.py exemplos/minhas-regras.json
-python3 ferramentas/checar_skill.py skills/promessas-da-semana/SKILL.md
-python3 ferramentas/pesar_rotinas.py exemplos/minhas-rotinas.json
+python3 ferramentas/montar_regras.py en/exemplos/minhas-regras.json
+python3 ferramentas/checar_skill.py en/skills/promessas-da-semana/SKILL.md --lang en
+python3 ferramentas/pesar_rotinas.py en/exemplos/minhas-rotinas.json
 python3 -m unittest -v
 ```
 
@@ -45,18 +45,18 @@ To edit your preferences, copy the two JSON examples to the repository root with
 
 1. 🧠 Read the guide, copy the prompt above, and review the summary.
 2. 🧠 Mark the source you need to connect on the map and apply the rules for handling risk.
-3. ⚙️ The local program generates your rules from the example. `python3 ferramentas/montar_regras.py exemplos/minhas-regras.json`
-4. ⚙️ Choose a skill and let the local program check its format. `python3 ferramentas/checar_skill.py skills/promessas-da-semana/SKILL.md`
-5. ⚙️ The local program counts your active routines. Compare the plan with the usage shown in Duet. `python3 ferramentas/pesar_rotinas.py exemplos/minhas-rotinas.json`
+3. ⚙️ The local program generates your rules from the example. `python3 ferramentas/montar_regras.py en/exemplos/minhas-regras.json`
+4. ⚙️ Choose a skill and let the local program check its format. `python3 ferramentas/checar_skill.py en/skills/promessas-da-semana/SKILL.md --lang en`
+5. ⚙️ The local program counts your active routines. Compare the plan with the usage shown in Duet. `python3 ferramentas/pesar_rotinas.py en/exemplos/minhas-rotinas.json`
 6. ⚙️ The local program runs the test suite. `python3 -m unittest -v`
 
-- [Interview and mapping prompts](prompts/)
-- [Rules for drafts and approvals](regras/)
-- [Editable skills](skills/)
-- [Routine catalog](rotinas/catalogo.md)
-- [Checklists for safety, usage, and your first week](checklists/)
+- [Interview and mapping prompts](en/prompts/)
+- [Rules for drafts and approvals](en/regras/)
+- [Editable skills](en/skills/)
+- [Routine catalog](en/rotinas/catalogo.md)
+- [Checklists for safety, usage, and your first week](en/checklists/)
 
-The tags aula1 through aula7 preserve the sequence used in the course. The templates and tool outputs are in Portuguese.
+The tags aula1 through aula7 preserve the sequence used in the course. The templates above are in English. The command-line tools print in Portuguese.
 
 [Implementation playbook in Portuguese](PLAYBOOK.md)
 

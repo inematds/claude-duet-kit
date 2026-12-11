@@ -1,0 +1,9 @@
+{
+  "horario_local": "America/Sao_Paulo",
+  "silencio_de": "18:00",
+  "silencio_ate": "09:00",
+  "pode_sozinho": [
+    "Organizar las referencias autorizadas",
+    "Guardar borradores para que yo los revise"
+  ]
+}

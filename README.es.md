@@ -29,9 +29,9 @@ Para leer y pegar las plantillas, basta con abrir la guía o los archivos de est
 ```sh
 git clone https://github.com/inematds/claude-duet-kit.git
 cd claude-duet-kit
-python3 ferramentas/montar_regras.py exemplos/minhas-regras.json
-python3 ferramentas/checar_skill.py skills/promessas-da-semana/SKILL.md
-python3 ferramentas/pesar_rotinas.py exemplos/minhas-rotinas.json
+python3 ferramentas/montar_regras.py es/exemplos/minhas-regras.json
+python3 ferramentas/checar_skill.py es/skills/promessas-da-semana/SKILL.md --lang es
+python3 ferramentas/pesar_rotinas.py es/exemplos/minhas-rotinas.json
 python3 -m unittest -v
 ```
 
@@ -45,18 +45,18 @@ Para editar tus preferencias, copia los dos ejemplos en JSON a la raíz con los 
 
 1. 🧠 Lee la guía, copia la solicitud de arriba y revisa el resumen.
 2. 🧠 Marca en el mapa qué fuente necesitas conectar y aplica las reglas de riesgo.
-3. ⚙️ El programa local genera tus reglas a partir del ejemplo. `python3 ferramentas/montar_regras.py exemplos/minhas-regras.json`
-4. ⚙️ Elige una skill y el programa local verificará su formato. `python3 ferramentas/checar_skill.py skills/promessas-da-semana/SKILL.md`
-5. ⚙️ El programa local cuenta tus rutinas activas. Compara lo que planeaste con el uso que muestra Duet. `python3 ferramentas/pesar_rotinas.py exemplos/minhas-rotinas.json`
+3. ⚙️ El programa local genera tus reglas a partir del ejemplo. `python3 ferramentas/montar_regras.py es/exemplos/minhas-regras.json`
+4. ⚙️ Elige una skill y el programa local verificará su formato. `python3 ferramentas/checar_skill.py es/skills/promessas-da-semana/SKILL.md --lang es`
+5. ⚙️ El programa local cuenta tus rutinas activas. Compara lo que planeaste con el uso que muestra Duet. `python3 ferramentas/pesar_rotinas.py es/exemplos/minhas-rotinas.json`
 6. ⚙️ El programa local ejecuta el conjunto de pruebas. `python3 -m unittest -v`
 
-- [Prompts para la entrevista y el mapa](prompts/)
-- [Reglas para borradores y aprobaciones](regras/)
-- [Habilidades editables](skills/)
-- [Catálogo de rutinas](rotinas/catalogo.md)
-- [Listas de verificación para la seguridad, el uso y la primera semana](checklists/)
+- [Prompts para la entrevista y el mapa](es/prompts/)
+- [Reglas para borradores y aprobaciones](es/regras/)
+- [Habilidades editables](es/skills/)
+- [Catálogo de rutinas](es/rotinas/catalogo.md)
+- [Listas de verificación para la seguridad, el uso y la primera semana](es/checklists/)
 
-Las etiquetas aula1 a aula7 conservan la secuencia del curso. Las plantillas y los resultados de las herramientas están en portugués.
+Las etiquetas aula1 a aula7 conservan la secuencia del curso. Las plantillas de arriba están en español. Las herramientas de línea de comandos muestran sus mensajes en portugués.
 
 [Playbook de implementación en portugués](PLAYBOOK.md)
 

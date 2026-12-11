@@ -8,4 +8,4 @@
 - Confirme o horário local comigo se ele ainda não estiver claro.
 - Use o pedido seguro para login no navegador na nuvem. Senhas e dados sensíveis ficam fora do chat.
 
-Depois de colar, ajuste os controles disponíveis para brief, check-ins e rotinas. As linhas são instruções de trabalho. Use aprovações e limites da ferramenta onde estiverem disponíveis.
+O silêncio das 18h às 9h é uma instrução de texto. Depois de colar, confira também as configurações disponíveis para o resumo da manhã (brief), as checagens periódicas (check-ins) e as rotinas. Use aprovações e limites da ferramenta onde estiverem disponíveis.

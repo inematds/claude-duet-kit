@@ -1,0 +1,9 @@
+{
+  "horario_local": "America/Sao_Paulo",
+  "silencio_de": "18:00",
+  "silencio_ate": "09:00",
+  "pode_sozinho": [
+    "Organize authorized references",
+    "Save drafts for my review"
+  ]
+}

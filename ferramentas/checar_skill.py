@@ -5,9 +5,14 @@ from pathlib import Path
 
 LIMITE_PALAVRAS = 800
 SECOES = ("Entrada", "Passos", "Entregável", "Cuidados")
+SECOES_POR_IDIOMA = {
+    "pt": SECOES,
+    "en": ("Input", "Steps", "Deliverable", "Safeguards"),
+    "es": ("Entrada", "Pasos", "Entregable", "Cuidados"),
+}
 
 
-def checar(texto):
+def checar(texto, idioma="pt"):
     frontmatter = re.match(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", texto, re.S)
     yield "frontmatter delimitado", frontmatter is not None
     campos = {}
@@ -25,7 +30,7 @@ def checar(texto):
 
     corpo = texto[frontmatter.end():] if frontmatter else texto
     titulos = list(re.finditer(r"^#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$", corpo, re.M))
-    for secao in SECOES:
+    for secao in SECOES_POR_IDIOMA[idioma]:
         trechos = [
             corpo[titulo.end():titulos[i + 1].start() if i + 1 < len(titulos) else len(corpo)]
             for i, titulo in enumerate(titulos) if titulo[1].strip().casefold() == secao.casefold()
@@ -38,9 +43,10 @@ def checar(texto):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arquivo", type=Path)
+    parser.add_argument("--lang", choices=SECOES_POR_IDIOMA, default="pt")
     args = parser.parse_args()
     try:
-        resultados = list(checar(args.arquivo.read_text(encoding="utf-8-sig")))
+        resultados = list(checar(args.arquivo.read_text(encoding="utf-8-sig"), args.lang))
     except (OSError, UnicodeError) as erro:
         print(f"ERRO {erro}")
         return 1

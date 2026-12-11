@@ -10,20 +10,23 @@ from ferramentas.pesar_rotinas import pesar
 RAIZ = Path(__file__).resolve().parents[1]
 
 
-def rodar(script, arquivo):
+def rodar(script, arquivo, *opcoes):
     return subprocess.run(
-        [sys.executable, "ferramentas/" + script, arquivo],
+        [sys.executable, "ferramentas/" + script, arquivo, *opcoes],
         cwd=RAIZ, capture_output=True, text=True, check=False,
     )
 
 
 class TestSkill(unittest.TestCase):
     def test_modelo_e_tres_exemplos(self):
-        arquivos = sorted((RAIZ / "skills").glob("*/SKILL.md"))
-        self.assertEqual(len(arquivos), 3)
-        for pasta in [RAIZ / "skills/MODELO-SKILL.md", *arquivos]:
-            with self.subTest(pasta=pasta):
-                self.assertTrue(all(ok for _, ok in checar(pasta.read_text(encoding="utf-8"))))
+        for idioma, raiz in (("pt", RAIZ), ("en", RAIZ / "en"), ("es", RAIZ / "es")):
+            arquivos = sorted((raiz / "skills").glob("*/SKILL.md"))
+            self.assertEqual(len(arquivos), 3)
+            for arquivo in [raiz / "skills/MODELO-SKILL.md", *arquivos]:
+                with self.subTest(arquivo=arquivo):
+                    self.assertTrue(all(ok for _, ok in checar(arquivo.read_text(encoding="utf-8"), idioma)))
+            retorno = rodar("checar_skill.py", str(arquivos[0]), "--lang", idioma)
+            self.assertEqual(retorno.returncode, 0, retorno.stdout)
 
     def test_duplicata_secao_vazia_e_teto(self):
         base = "---\nname: uma\nname: outra\ndescription: Exemplo\n---\n## Entrada\n\n"
@@ -60,7 +63,8 @@ class TestRotinas(unittest.TestCase):
         retorno = rodar("pesar_rotinas.py", "exemplos/minhas-rotinas.json")
         self.assertEqual(retorno.returncode, 0)
         self.assertIn("semana: 7", retorno.stdout)
-        self.assertIn("Peso médio: 1", retorno.stdout)
+        self.assertIn("Execuções de peso médio: 1", retorno.stdout)
+        self.assertIn("Execuções de peso alto: 5", retorno.stdout)
         self.assertIn("AVISO: 1 acima", retorno.stdout)
 
     def test_teto_zero_sem_rotinas(self):

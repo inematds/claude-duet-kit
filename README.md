@@ -54,6 +54,7 @@ Para editar suas preferências, copie os dois exemplos JSON para a raiz com os m
 - [Regras para rascunhos e aprovações](regras/)
 - [Habilidades editáveis](skills/)
 - [Catálogo de rotinas](rotinas/catalogo.md)
+- Modelos para copiar em [inglês](en/) e [espanhol](es/).
 - [Checklists de segurança, uso e primeira semana](checklists/)
 
 As tags aula1 a aula7 preservam a sequência usada no curso. Os modelos e as saídas das ferramentas estão em português.

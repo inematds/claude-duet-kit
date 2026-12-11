@@ -50,7 +50,7 @@ def main():
     total = sum(contagem.values())
     print(f"Execuções planejadas por semana: {total}")
     for peso in PESOS:
-        print(f"  Peso {peso}: {contagem[peso]}")
+        print(f"Execuções de peso {peso}: {contagem[peso]}")
     print(f"Teto pessoal de execuções: {teto}")
     print(f"AVISO: {total - teto} acima do teto pessoal." if total > teto else "OK: dentro do teto pessoal.")
     print("Consulte Settings > Usage para verificar o consumo do plano.")
