@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0c10">
+<title>Claude Duet Kit · Delegue com aprovações claras</title>
+<meta name="description" content="Use o Claude Duet para preparar trabalho novo com fontes autorizadas, regras claras e um ritmo que caiba na sua semana.">
+<meta property="og:title" content="Claude Duet Kit · Delegue com aprovações claras">
+<meta property="og:description" content="Use o Claude Duet para preparar trabalho novo com fontes autorizadas, regras claras e um ritmo que caiba na sua semana.">
+<meta property="og:image" content="https://inematds.github.io/claude-duet-kit/guia/assets/banner.jpg">
+<link rel="canonical" href="https://inematds.github.io/claude-duet-kit/guia/">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/claude-duet-kit/guia/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/claude-duet-kit/guia/en/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/claude-duet-kit/guia/es/">
+<link rel="alternate" hreflang="x-default" href="https://inematds.github.io/claude-duet-kit/guia/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+
+.topo .tema{margin-inline-start:.25rem;font-size:.77rem;white-space:nowrap}
+.hero .marcao .esp{display:block}
+.questao .qfoto{width:100%;max-width:490px;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:1rem}
+.demo{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);align-self:stretch;color:var(--txt)}
+.demo .ctl{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:16px}
+.demo button{color:var(--txt);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.38rem .6rem;cursor:pointer}
+.demo button:focus-visible{outline:2px solid var(--amb)}
+.demo-body{min-height:134px;display:grid;align-content:center;gap:9px}
+.demo [data-step]{opacity:.38;transform:translateY(3px)}
+.demo [data-step].ativo{opacity:1;transform:none}
+.demo-msg{background:var(--bg);border:1px solid var(--line);padding:8px 11px;border-radius:12px 12px 12px 2px;margin-right:15%;overflow-wrap:anywhere}
+.demo-msg:nth-child(2){margin-right:0;margin-left:15%;border-radius:12px 12px 2px 12px}
+.demo-nota{font-weight:700;color:var(--amb-t);border-top:1px solid var(--line);margin:0;padding-top:8px}
+.demo-faixa{display:grid;grid-template-columns:1.5rem 1fr;gap:.65rem;align-items:center;padding:.6rem;border-radius:8px;border:1px solid var(--line)}
+.demo-faixa strong:first-child{color:var(--amb-t);font-size:1.25rem;text-align:center}
+.demo-agenda{grid-template-columns:auto 1fr;align-items:center;gap:12px}
+.demo-dia{display:grid;padding:9px;text-align:center;border:1px solid var(--line);border-top:6px solid var(--amb);border-radius:8px}
+.demo-dia strong{font-size:1.3rem}
+.demo-agenda p{margin:0;font-weight:700}
+#video[hidden]{display:none}
+@media(max-width:640px){.topo .wrap{flex-wrap:wrap}.topo .tema{margin-left:auto}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap"><span class="marca"><a class="logo" href="#top">Claude Duet Kit</a><span class="sep" aria-hidden="true">|</span><a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a><span class="sep" aria-hidden="true">-</span><a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a></span>
+<nav class="menu" aria-label="Seções"><a href="#jeitos">As 3 partes do kit</a><a href="#importantes">Questões importantes</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+<span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+<button id="tema" class="tema" type="button">Tema claro</button></div></div>
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top"><h1><span class="marcao"><span class="nm">Claude Duet Kit</span> <span class="esp">Seu assistente, sob suas regras</span></span><span class="manchete"><span class="l">Você passa o trabalho.</span> <span class="l">O Duet prepara.</span> <span class="l"><em>Você dá o sinal verde.</em></span></span></h1><p class="lead">Se você já usa Claude para lidar com reuniões, e-mails e prazos, comece com uma tarefa que dá para revisar. Diga ao Duet onde procurar e o que deve esperar pela sua aprovação. O kit traz o primeiro pedido pronto para copiar.</p></div>
+<figure class="f2"><img src="assets/banner.jpg" alt="Claude Duet Kit: contexto, regras e rotinas" width="1408" height="792"></figure>
+<div class="h-bot"><div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a><a class="btn ghost" href="https://inematds.github.io/claude-duet-v73/">Ver o curso</a></div><ul class="fatos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit aberto e gratuito para ler e copiar.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Use com uma conta que tenha acesso ao Duet.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Baseado na documentação da Anthropic.</span></li></ul></div>
+<figure class="f1"><img src="assets/hero.jpg" alt="Mesa com caderno fechado, calendário sem marcações e bandeja de papel." width="960" height="640"></figure>
+</div></header>
+<main>
+<section id="resumo"><div class="wrap"><div class="col"><p class="kicker">Em uma frase</p><h2>Prepare a delegação antes de dar acesso</h2><p class="sub">Você quer que seu assistente adiante o trabalho e chame você nas decisões importantes. O Claude Duet Kit reúne modelos para explicar o seu contexto, revisar rascunhos e escolher uma rotina. Foi feito para quem já usa Claude no trabalho e quer começar com uma fonte autorizada. Para usar, abra o Duet com uma conta elegível e copie o primeiro pedido.</p><ul><li>Um resumo das suas prioridades e de onde a informação muda.</li><li>Regras que registram o que pode andar sozinho e o que pede sua aprovação.</li><li>Receitas reutilizáveis e uma revisão de uso ao fim da semana.</li></ul></div></div></section><section id="quem"><div class="wrap"><p class="kicker">Para quem</p><h2>É para você se já usa Claude no trabalho</h2><div class="duas"><article class="bloco"><img class="quem-img" src="assets/quem-equipe.jpg" alt="Pessoa de costas organizando uma reunião." width="768" height="512"><h3>Coordena uma equipe</h3><p>As decisões estão nas notas de reunião e as mudanças aparecem no chat do time. Você quer uma lista de compromissos com a fonte de cada um.</p><p class="mut">Usa a entrevista e a skill de promessas da semana.</p></article><article class="bloco"><img class="quem-img" src="assets/quem-autonomo.jpg" alt="Pessoa revisando anotações ao lado de um computador fechado." width="768" height="512"><h3>Trabalha por conta própria</h3><p>Sua agenda muda e você precisa responder a clientes. Peça horários livres para copiar ou receba uma cobrança educada pronta para revisar.</p><p class="mut">Usa a agenda, os rascunhos e a regra de aprovação.</p></article></div></div></section><section id="base"><div class="wrap"><p class="kicker">De onde vem</p><h2>O Duet da Anthropic, com modelos do INEMA</h2><div class="duas"><article class="bloco"><h3><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Documentação oficial</a></h3><p>A documentação oficial do Duet descreve disponibilidade, áreas, permissões, trabalho proativo e limites de uso.</p></article><article class="bloco"><h3><a href="https://claude.com/product/claude-duet">Conheça o produto</a></h3><p>Veja o produto da Anthropic e siga dali para abrir a sua conta Claude.</p><p>A sequência contexto, conexões, habilidades e ritmo organiza as práticas deste kit.</p></article></div></div></section><section id="passos"><div class="wrap"><figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="Claude Duet: contexto, conexões, habilidades e ritmo" width="1408" height="792"></figure><hr class="risco"><p class="kicker">Como funciona</p><h2>Monte a delegação em quatro passos</h2><div class="passos"><article class="passo"><header><span class="n">1</span><h3>Conte o seu contexto</h3></header><div class="quem"><span class="tag">Você e o Duet</span><p>Responda à entrevista: qual é a meta, o que vem primeiro e onde ficam e-mail, agenda, chat, reuniões e arquivos. Revise o resumo antes de pedir que o Duet o guarde.</p></div><p class="porque"><span>Por quê</span>É a hora de corrigir quem atualiza cada fonte e o que ainda está a confirmar.</p></article><article class="passo"><header><span class="n">2</span><h3>Conecte uma fonte que muda</h3></header><div class="quem"><span class="tag">Você</span><p>Escolha o aplicativo em que chega a informação necessária à primeira tarefa. Comece pela fonte que você tem permissão para usar.</p></div><p class="porque"><span>Por quê</span>A primeira tarefa fica verificável quando você acha a evidência no lugar de origem.</p></article><article class="passo"><header><span class="n">3</span><h3>Transforme um bom rascunho em skill</h3></header><div class="quem"><span class="tag">Você e o Duet</span><p>Peça para transformar um trabalho bem feito em uma skill, uma receita com entrada e formato de entrega. Na próxima tentativa, ajuste o passo que ficou ambíguo.</p></div><p class="porque"><span>Por quê</span>A mesma entrada precisa virar o mesmo tipo de entrega para você revisar com rapidez.</p></article><article class="passo"><header><span class="n">4</span><h3>Escolha um ritmo e uma hora</h3></header><div class="quem"><span class="tag">Você</span><p>Peça uma rotina em linguagem simples, com frequência, horário local, fonte e resultado. Comece com uma rotina útil que caiba na sua semana.</p></div><p class="porque"><span>Por quê</span>Se os avisos virarem ruído, você já sabe qual rotina ajustar ou pausar.</p></article></div></div></section><section id="jeitos"><div class="wrap"><p class="kicker">As 3 partes do kit</p><h2>Use a parte que resolve a decisão de hoje</h2><div class="jeitos-l"><article class="jeito-l"><div class="demo" data-duration="4300"><div class="ctl"><span class="exemplo">Exemplo ilustrativo</span><button type="button" data-demo>Pausar</button></div><div class="demo-body"><p class="demo-msg" data-step="0">Onde está a decisão?</p><p class="demo-msg" data-step="880">Nas notas da reunião.</p><p class="demo-nota" data-step="1760">Decisão → notas da reunião</p></div></div><div class="jl-txt"><h3>Contexto e fontes</h3><p class="bom">Localize a informação que faz a tarefa andar.</p><p>A entrevista vira um mapa de assunto, aplicativo, responsável e frequência. Nomeie quem mantém a agenda ou quem registra uma decisão. Se o registro estiver espalhado, escolha o que você vai tratar como referência.</p><p class="analogia"><b>Como no dia a dia.</b> É como passar o trabalho a um colega: mostre onde está a versão que vale.</p></div></article><article class="jeito-l"><div class="demo" data-duration="3600"><div class="ctl"><span class="exemplo">Exemplo ilustrativo</span><button type="button" data-demo>Pausar</button></div><div class="demo-body"><div class="demo-faixa" data-step="0"><strong aria-hidden="true">✓</strong><strong>Rascunho pode seguir</strong></div><div class="demo-faixa" data-step="1050"><strong aria-hidden="true">‖</strong><strong>Envio aguarda você</strong></div></div></div><div class="jl-txt"><h3>Regras e aprovações</h3><p class="bom">Decida quando o Duet precisa esperar.</p><p>Um rascunho revisável tem custo baixo de correção. Enviar, pagar, assinar e apagar exigem sua decisão para a ação específica. Use aprovação e limite da ferramenta quando existirem.</p><p class="analogia"><b>Como no dia a dia.</b> É como deixar uma carta pronta sobre a mesa para você ler e decidir se vai enviar.</p></div></article><article class="jeito-l"><div class="demo" data-duration="4600"><div class="ctl"><span class="exemplo">Exemplo ilustrativo</span><button type="button" data-demo>Pausar</button></div><div class="demo-body demo-agenda"><div class="demo-dia" data-step="0">Sexta<strong data-step="780">15h</strong></div><p data-step="1650">Promessas para revisar</p></div></div><div class="jl-txt"><h3>Habilidades e rotinas</h3><p class="bom">Repita o que funcionou numa hora útil.</p><p>Uma habilidade transforma notas em uma lista de compromissos com fontes. A rotina diz quando produzir a lista. Experimente com uma promessa e um pedido ainda sem resposta e confirme que a receita distingue os dois.</p><p class="analogia"><b>Como no dia a dia.</b> É como combinar a pauta da semana com a hora em que você a quer receber.</p></div></article></div><div class="tabela-wrap" tabindex="0"><table class="tabela"><thead><tr><th>Parte</th><th>O que sai</th><th>Quando usar</th></tr></thead><tbody><tr><th scope="row">Contexto e fontes</th><td>Prioridades e fonte</td><td>Antes do primeiro rascunho</td></tr><tr><th scope="row">Regras e aprovações</th><td>Fronteira das ações</td><td>Antes de delegar</td></tr><tr><th scope="row">Habilidades e rotinas</th><td>Receita e horário</td><td>Depois de revisar uma entrega</td></tr></tbody></table></div></div></section><section id="importantes"><div class="wrap"><p class="kicker">Questões importantes</p><h2>Duas decisões antes de deixar o trabalho rodar</h2><div class="questao"><h3 class="q-tit"><span>1</span>Posso deixar o navegador pronto?</h3><p class="sub">Se um site não tem conector, o Duet pode abrir o navegador dele na nuvem. Você pode assumir o controle quando precisar entrar.</p><img class="qfoto" src="assets/questao-acesso.jpg" alt="Chave ao lado de um computador fechado." width="768" height="512"><div class="duas"><div class="bloco"><h3>Faça o login pelo pedido seguro</h3><p>Mantenha a senha e dados sensíveis fora do chat. Use só a conta autorizada para aquela tarefa.</p></div><div class="bloco"><h3>Antes de devolver o controle</h3><p>Finalize ou cancele compras abertas e saia das contas que não quer deixar acessíveis. Sessões e cookies ficam no navegador na nuvem.</p></div></div><p class="analogia">Como usar uma mesa compartilhada: guarde o material privado antes de passar a vez.</p></div><div class="questao"><h3 class="q-tit"><span>2</span>E se os avisos consumirem meu limite?</h3><p class="sub">A sessão de 5 h e a semana têm limites do plano. O trabalho proativo do brief e dos check-ins conta no semanal.</p><img class="qfoto" src="assets/questao-ritmo.jpg" alt="Folhas de calendário ao lado de um botão de silêncio." width="768" height="512"><div class="duas"><div class="bloco"><h3>Confira o que foi usado</h3><p>Abra Settings &gt; Usage e compare os avisos com as decisões ou entregas que eles ajudaram a produzir.</p></div><div class="bloco"><h3>Reduza o que traz ruído</h3><p>Desligue brief ou check-ins que não ajudam, pare rotinas pouco úteis ou pause o trabalho proativo.</p></div></div><p class="analogia">Como rever os lembretes da agenda: preserve os que ajudam a agir na hora certa.</p></div></div></section><section id="precisa"><div class="wrap"><p class="kicker">Antes de começar</p><h2>Confira se sua conta já tem acesso</h2><div class="duas"><div class="bloco"><h3>Para testar o pedido</h3><p>Use uma conta elegível. Pro, Max, Ultra e Team incluem o Duet sem custo extra. O Brasil está na lista pelo país de cobrança e, no Team, a organização precisa ativar. Você pode abrir no iPhone, Android, Mac ou na web.</p></div><div class="bloco"><h3>Para manter o controle</h3><p>Use notas ou aplicativos cujo acesso você pode autorizar. O Duet verifica em intervalos e pode interpretar algo errado. Confira assuntos urgentes diretamente e mantenha para você a decisão sobre ações externas.</p></div></div></div></section><section id="comecar"><div class="wrap"><div class="col"><p class="kicker">Na prática</p><h2>Faça a entrevista e aprove um resumo</h2><ol class="tres"><li>Abra Claude Duet pela sua conta Claude.</li><li>Cole o pedido e responda uma pergunta por vez. Use descrições de suas fontes, sem dados sensíveis.</li><li>Confira a prioridade e corrija o app, o responsável ou a frequência antes de pedir que ele guarde o resumo.</li></ol><div class="pedido"><div class="pedido-barra"><p>Cole este texto na conversa principal do Claude Duet.</p><button class="btn" id="copiar" type="button">Copiar o pedido</button></div><pre id="pedidoTxt">Entreviste-me para entender como eu trabalho. Faça uma pergunta por vez. Descubra minhas metas para esta semana, minhas prioridades, o que costuma mudar e quando você deve me interromper. Pergunte onde moram e-mail, agenda, chat do time, notas de reuniões e arquivos. Para cada fonte, confirme quem atualiza e com que frequência.
+
+Trabalhe com descrições, sem pedir senhas nem dados sensíveis. Se faltar informação, escreva “a confirmar”. No fim, mostre um resumo com minhas prioridades, um mapa assunto → app → quem → frequência e o tipo de ajuda que quero começar a testar. Espere eu corrigir. Depois da minha confirmação, guarde o resumo para consultar em conversas futuras.</pre></div><span class="vh" id="aviso" role="status"></span><div class="cartoes3"><div class="bloco"><h3>Quer só entender?</h3><p class="mut">Abra o curso gratuito e explore as peças e as práticas.</p><a href="https://inematds.github.io/claude-duet-v73/">Ver o curso</a></div><div class="bloco"><h3>Onde baixar?</h3><p class="mut">Os modelos e as ferramentas estão no repositório público.</p><a href="https://github.com/inematds/claude-duet-kit">github.com/inematds/claude-duet-kit</a></div><div class="bloco"><h3>É técnico?</h3><p class="mut">O README tem os comandos para gerar regras, conferir habilidades e contar rotinas.</p><a href="https://github.com/inematds/claude-duet-kit/blob/main/README.md">Abrir o README</a></div></div></div></div></section><section id="video" hidden><!-- VIDEO: entra o explicavideo do projeto quando publicado --></section><section id="prova"><div class="wrap"><p class="kicker">Medido</p><h2>O kit local passou pelos seus testes</h2><div class="numeros"><div class="numero"><b>8/8</b><span>Oito testes automáticos passaram em 11/12/2026. Eles cobrem estrutura de skills, montagem de regras, horários inválidos e contagem de rotinas, inclusive as pausadas. A verificação é das ferramentas locais.</span></div></div></div></section><section id="perguntas"><div class="wrap"><div class="col"><p class="kicker">Perguntas</p><h2>Antes de usar com suas próprias fontes</h2><div class="faq"><details><summary>Preciso programar?</summary><p>Você pode ler e copiar os modelos na conversa principal. As ferramentas locais são opcionais e ficam no repositório.</p></details><details><summary>Posso começar sem abrir minhas contas?</summary><p>Sim. Faça a entrevista com descrições e pratique com notas que você pode usar. Conecte uma fonte quando souber qual tarefa depende dela.</p></details><details><summary>O Duet trabalha com o aplicativo fechado?</summary><p>Sim. Ele roda num computador próprio na nuvem e pode continuar o trabalho nos apps autorizados.</p></details><details><summary>Como altero uma rotina?</summary><p>Diga pelo nome qual rotina você quer pausar, alterar ou apagar. Confira a mudança antes de contar com o próximo aviso.</p></details><details><summary>Os pesos baixo, médio e alto são consumo do plano?</summary><p>São estimativas relativas para comparar suas rotinas. Confira o uso do plano em Settings &gt; Usage.</p></details></div></div></div></section><section class="fecho"><div class="wrap">
+<h2>Que tarefa você confiaria ao Duet como rascunho?</h2><p>O Claude Duet Kit é grátis no <a href="https://inema.club">inema.club</a>, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<p class="tresv"><a href="#passos">Como funciona</a><a href="https://github.com/inematds/claude-duet-kit/blob/main/PLAYBOOK.md">Construir do zero (playbook)</a><a href="https://github.com/inematds/claude-duet-kit">GitHub</a></p>
+</div></section></main>
+<footer><div class="wrap"><nav aria-label="Rodapé"><span>Claude Duet Kit · INEMA</span><a class="inema" href="https://inema.club">INEMA.CLUB</a><a href="https://github.com/inematds/claude-duet-kit">GitHub</a></nav></div></footer>
+<script>const labels = {"light": "Tema claro", "dark": "Tema escuro", "copy": "Copiar o pedido", "copied": "Copiado", "notice": "Pedido copiado.", "manual": "Selecione o texto e copie", "pause": "Pausar", "replay": "Repetir"};
+
+(() => {
+  const key = 'claude-duet-kit:theme';
+  const theme = document.querySelector('#tema');
+  function applyTheme(light) {
+    document.body.classList.toggle('light', light);
+    theme.textContent = light ? labels.dark : labels.light;
+    theme.setAttribute('aria-pressed', String(light));
+  }
+  try { applyTheme(localStorage.getItem(key) === 'light'); } catch { applyTheme(false); }
+  theme.addEventListener('click', () => {
+    const light = !document.body.classList.contains('light');
+    applyTheme(light);
+    try { localStorage.setItem(key, light ? 'light' : 'dark'); } catch {}
+  });
+
+  const copy = document.querySelector('#copiar');
+  const text = document.querySelector('#pedidoTxt');
+  const notice = document.querySelector('#aviso');
+  let copyTimer;
+  copy.addEventListener('click', async () => {
+    clearTimeout(copyTimer);
+    try {
+      await navigator.clipboard.writeText(text.textContent);
+      copy.textContent = labels.copied;
+      notice.textContent = labels.notice;
+      copyTimer = setTimeout(() => { copy.textContent = labels.copy; notice.textContent = ''; }, 2400);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      notice.textContent = labels.manual;
+      copy.textContent = labels.manual;
+    }
+  });
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scenes = [...document.querySelectorAll('.demo')].map(element => ({
+    element,
+    steps: [...element.querySelectorAll('[data-step]')],
+    button: element.querySelector('[data-demo]'),
+    elapsed: 0,
+    visible: false,
+    playing: !reduced,
+    duration: Number(element.dataset.duration)
+  }));
+  function paint(scene, final = false) {
+    scene.steps.forEach(step => {
+      const from = Number(step.dataset.step);
+      step.classList.toggle('ativo', final || scene.elapsed >= from);
+    });
+  }
+  let frame = 0;
+  let last = 0;
+  function start() {
+    if (!frame && scenes.some(s => s.playing && s.visible)) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  function tick(now) {
+    const elapsed = Math.min(64, now - last);
+    last = now;
+    frame = 0;
+    scenes.filter(s => s.playing && s.visible).forEach(s => {
+      s.elapsed += elapsed;
+      if (s.elapsed >= s.duration) s.elapsed = 0;
+      paint(s);
+    });
+    start();
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const scene = scenes.find(s => s.element === entry.target);
+      scene.visible = entry.isIntersecting;
+    });
+    start();
+  }, {threshold: 0.2});
+  scenes.forEach(scene => {
+    paint(scene, reduced);
+    observer.observe(scene.element);
+    scene.button.addEventListener('click', () => {
+      scene.playing = !scene.playing;
+      if (scene.playing) scene.elapsed = 0;
+      scene.button.textContent = scene.playing ? labels.pause : labels.replay;
+      paint(scene, !scene.playing && reduced);
+      start();
+    });
+  });
+})();
+</script>
+</body>
+</html>
