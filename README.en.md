@@ -20,6 +20,13 @@ You want your assistant to move work forward and bring you in for important deci
 
 <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
 
+## How much it costs
+
+The guide and the kit are free. To use the prompts, you need a Claude Pro, Max, Ultra, or Team plan, which includes Duet at no extra cost (information as of December 11, 2026). Usage counts toward your plan's limit. The kit doesn't use a paid API. Check the plan price on the official website.
+
+- **🧠 AI:** Duet runs the interview, builds the source map, uses the skills, and carries out the routines. All of that uses your plan's limit.
+- **⚙️ Software, no AI:** Three optional Python tools put together the rules, check the skill, and count the routines on your computer, without using any AI.
+
 ## What’s in the kit
 
 This kit helps you share your context with Claude Duet, decide what needs your approval, and choose routines that fit your week. Here’s what you get:

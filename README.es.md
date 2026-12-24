@@ -20,6 +20,13 @@ Quieres que tu asistente adelante el trabajo y te consulte en las decisiones imp
 
 <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. Para usar las solicitudes, necesitas un plan Pro, Max, Ultra o Team de Claude, que incluye Duet sin costo adicional (información del 11/12/2026). El uso cuenta en el límite del plan. El kit no usa API de pago. Consulta el precio del plan en el sitio oficial.
+
+- **🧠 IA:** Duet hace la entrevista, arma el mapa de las fuentes, usa las habilidades y cumple las rutinas. Todo eso consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** Tres herramientas opcionales en Python arman las reglas, revisan la habilidad y cuentan las rutinas en tu computadora, sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a explicar tu contexto a Claude Duet, definir qué requiere tu aprobación y elegir rutinas que se ajusten a tu semana. Para eso, recibes lo siguiente:
