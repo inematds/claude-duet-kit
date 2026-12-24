@@ -20,6 +20,28 @@ Quieres que tu asistente adelante el trabajo y te consulte en las decisiones imp
 
 <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
 
+## Qué incluye el kit
+
+Este kit te ayuda a explicar tu contexto a Claude Duet, definir qué requiere tu aprobación y elegir rutinas que se ajusten a tu semana. Para eso, recibes lo siguiente:
+
+**Las partes principales**
+
+- **[Entrevista y mapa de fuentes](es/prompts)**: te pregunta cuáles son tus metas y prioridades y registra dónde está cada dato, quién lo actualiza y con qué frecuencia.
+- **[Reglas de aprobación](es/regras)**: distingue entre lo que Duet puede hacer por sí solo, lo que requiere tu aprobación y lo que queda prohibido.
+- **[Tres habilidades listas para usar](es/skills)**: guía a Claude para que haga una lista de los compromisos de la semana, redacte un mensaje cortés de seguimiento y encuentre horarios libres.
+- **[Plantilla de habilidad](es/skills/MODELO-SKILL.md)**: incluye los campos para que escribas tu propia receta con los datos de entrada, los pasos, el formato de entrega y las precauciones.
+- **[Catálogo de rutinas](es/rotinas/catalogo.md)**: reúne cinco solicitudes con horario listas para copiar y te indica si el esfuerzo estimado de cada una es bajo, medio o alto.
+- **[Listas de verificación](es/checklists)**: te guía día a día durante tu primera semana y te recuerda qué revisar en cuanto a seguridad y uso de tu plan.
+
+**Qué más incluye**
+
+- **[Generador de reglas](ferramentas/montar_regras.py)**: lee tus preferencias y muestra las reglas listas para pegar en Duet, incluido el horario en el que prefieres que no te envíe avisos.
+- **[Verificador de habilidades](ferramentas/checar_skill.py)**: comprueba que la receta tenga nombre, descripción y las cuatro secciones completas, y que no supere las 800 palabras.
+- **[Contador de rutinas](ferramentas/pesar_rotinas.py)**: suma las ejecuciones previstas para la semana y te avisa si superan el límite que fijaste.
+- **[Ejemplos completos](es/exemplos)**: muestra un archivo de reglas y otro de rutinas, listos para que los copies y reemplaces los datos de ejemplo por los tuyos.
+- **[Playbook y pruebas (en portugués)](PLAYBOOK.md)**: te guía paso a paso desde la carpeta vacía hasta la primera revisión e incluye pruebas para comprobar que los programas funcionan.
+- **[Plantillas en inglés y español](en/)**: incluye las solicitudes, reglas, habilidades, rutinas, listas de verificación y ejemplos en ambos idiomas.
+
 ---
 
 ## Instalación técnica

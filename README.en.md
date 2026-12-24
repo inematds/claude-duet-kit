@@ -20,6 +20,28 @@ You want your assistant to move work forward and bring you in for important deci
 
 <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
 
+## What’s in the kit
+
+This kit helps you share your context with Claude Duet, decide what needs your approval, and choose routines that fit your week. Here’s what you get:
+
+**The Main Parts**
+
+- **[Interview and Source Map](en/prompts)**: asks about your goals and priorities and records where each piece of information lives, who updates it, and how often.
+- **[Approval Rules](en/regras)**: spells out what Duet can do on its own, what needs your approval, and what's off-limits.
+- **[Three Ready-to-Use Skills](en/skills)**: guides Claude through listing the week's commitments, drafting a polite follow-up, and finding open times on your calendar.
+- **[Skill Template](en/skills/MODELO-SKILL.md)**: gives you fields to write your own skill, including what goes in, the steps to follow, what comes out, and what to watch for.
+- **[Routine Catalog](en/rotinas/catalogo.md)**: includes five prompts you can copy, each with a scheduled time and an effort estimate of low, medium, or high.
+- **[Checklists](en/checklists)**: guides you through your first week day by day and reminds you what to check for security and plan usage.
+
+**What Else Is Included**
+
+- **[Rules Builder](ferramentas/montar_regras.py)**: reads your preferences and generates rules you can paste into Duet, including your quiet hours.
+- **[Skill Checker](ferramentas/checar_skill.py)**: checks that your skill has a name and description, that all four sections are filled in, and that it stays within 800 words.
+- **[Routine Counter](ferramentas/pesar_rotinas.py)**: counts how many times your routines are scheduled to run each week and alerts you if the total exceeds the limit you set.
+- **[Completed Examples](en/exemplos)**: provides a sample rules file and a sample routines file that you can copy and update with your own details.
+- **[Playbook and Tests (in Portuguese)](PLAYBOOK.md)**: walks you through setup from an empty folder to your first review and includes tests to check that the programs work.
+- **[English and Spanish Templates](en)**: includes prompts, rules, skills, routines, checklists, and examples in both languages.
+
 ---
 
 ## Technical setup

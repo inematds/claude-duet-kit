@@ -20,6 +20,28 @@ Você quer que seu assistente adiante o trabalho e chame você nas decisões imp
 
 <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
 
+## O que vem no kit
+
+Este kit serve para você explicar seu contexto ao Claude Duet, definir o que ele só faz com sua aprovação e escolher rotinas que cabem na sua semana. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Entrevista e mapa das fontes](prompts/)**: pergunta suas metas e prioridades e registra onde cada informação mora, quem atualiza e com que frequência.
+- **[Regras de aprovação](regras/)**: separa o que o Duet pode fazer sozinho, o que pede sua aprovação e o que fica proibido.
+- **[Três habilidades prontas](skills/)**: orienta o Claude a listar promessas da semana, rascunhar uma cobrança educada e achar horários livres.
+- **[Molde de habilidade](skills/MODELO-SKILL.md)**: traz os campos para você escrever sua própria receita: entrada, passos, entregável e cuidados.
+- **[Catálogo de rotinas](rotinas/catalogo.md)**: reúne cinco pedidos com horário para copiar, cada um com uma estimativa de esforço: baixo, médio ou alto.
+- **[Listas de conferência](checklists/)**: guia sua primeira semana dia a dia e lembra o que conferir em segurança e no uso do plano.
+
+**O que vem junto**
+
+- **[Montador de regras](ferramentas/montar_regras.py)**: lê suas preferências e mostra um texto de regras para colar no Duet, com seu horário de silêncio.
+- **[Verificador de habilidade](ferramentas/checar_skill.py)**: confere se a receita tem nome, descrição, as quatro seções preenchidas e até 800 palavras.
+- **[Contador de rotinas](ferramentas/pesar_rotinas.py)**: soma as execuções planejadas na semana e avisa quando passam do teto que você definiu.
+- **[Exemplos preenchidos](exemplos/)**: mostra um arquivo de regras e um de rotinas já prontos, para você copiar e trocar pelos seus dados.
+- **[Playbook e testes](PLAYBOOK.md)**: explica a montagem passo a passo, da pasta vazia à primeira revisão, e testa se os programas funcionam.
+- **[Modelos em inglês e espanhol](en/)**: traz os pedidos, regras, habilidades, rotinas, listas e exemplos nos dois idiomas.
+
 ---
 
 ## Instalação técnica
