@@ -2,6 +2,16 @@
  "versao": 1,
  "videos": [
   {
+   "id": "t__uJcXZIDM",
+   "tipo": "explicativo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "titulo": "Claude Duet Kit: a IA adianta o seu trabalho e você aprova cada envio e pagamento",
+   "data": "2026-12-24",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
    "id": "kruIgM2VGTc",
    "tipo": "short",
    "formato": "9:16",
